@@ -24,16 +24,21 @@ mode: 'development',
             // Loader for webpack to process CSS with PostCSS
             loader: 'postcss-loader',
             options: {
-              plugins: function () {
-                return [
-                  require('autoprefixer')
-                ];
+              postcssOptions: {
+                plugins: [require('autoprefixer')]
               }
             }
           },
           {
-            // Loads a SASS/SCSS file and compiles it to CSS
-            loader: 'sass-loader'
+            // Compiles SASS/SCSS with Dart Sass (replaces the deprecated node-sass)
+            loader: 'sass-loader',
+            options: {
+              sassOptions: {
+                // Hide deprecation warnings coming from Bootstrap 4's own SCSS
+                quietDeps: true,
+                silenceDeprecations: ['import', 'global-builtin', 'color-functions']
+              }
+            }
           }
         ]
       }
